@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Page Refresh Counter</h2>
+  <p>You have refreshed this page <span id="count"></span> times.</p>
+
+  <script>
+    let count = sessionStorage.getItem("refreshCount");
+    if (!count) count = 0;
+    count = parseInt(count) + 1;
+    sessionStorage.setItem("refreshCount", count);
+    document.getElementById("count").innerText = count;
+  </script>
+</body>
+</html>

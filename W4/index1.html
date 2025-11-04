@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Data Visualization</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Weather  Data Visualization</h1>
+    <canvas id="weatherChart" width="400" height="200"></canvas>
+    <script>
+        const apikey='a242b8e75203376b05f62562a077627a'
+        const city="New York"
+
+        const fetchWeatherData= async (city)=>{
+            try{
+                const response=await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apikey}&units=metric`);
+                const data=await response.json()
+                return data
+            }catch(error){
+                console.error("Error fetching weather data:",error)
+            }
+        }
+
+        const processWeatherData=(data)=>{
+            const labels=data.list.slice(0,5).map(entry=>entry.dt_txt)
+            const temperatures=data.list.slice(0,5).map(entry=>entry.main.temp)
+            return {labels,temperatures}
+        }
+
+        const renderChart=({labels,temperatures})=>{
+            const ctx=document.getElementById('weatherChart').getContext('2d')
+            new Chart(ctx,{
+                type:'line',
+                data:{
+                    labels,
+                    datasets:[{
+                        label:'Temperature (C)',
+                        data:temperatures,
+                        borderColor:'blue',
+                        borderWidth:2,
+                        fill:false,
+                        tension:0.3
+
+                    }]
+                }
+            })
+        }
+        fetchWeatherData(city).then(processWeatherData).then(renderChart).catch(error=>console.error("Error rendering chart:",error))
+    </script>
+</body>
+</html>

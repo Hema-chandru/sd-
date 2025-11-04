@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bookstore SYSTEm "bookstore,dtd">
+<bookstore>
+    <book category="Science">
+        <title>The Gandalf</title>
+        <author>J.R.R. Tolkien</author>
+        <price>29.99</price>
+        <year>1954</year>
+        </book>
+</bookstore>
