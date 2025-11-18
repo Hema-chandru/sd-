@@ -2,9 +2,9 @@ import java.sql.*;
 
 public class CRUDExample {
 
-    private static final String JDBC_URL = "jdbc:mysql://localhost:3306/Narasimha";
+    private static final String JDBC_URL = "jdbc:mysql://localhost:3306/hema";
     private static final String USERNAME = "root";   // your MySQL username
-    private static final String PASSWORD = "Yash@4606";  // your MySQL password
+    private static final String PASSWORD = "QPALZM1209";  // your MySQL password
 
     public static void main(String[] args) {
         try (Connection conn = DriverManager.getConnection(JDBC_URL, USERNAME, PASSWORD)) {
