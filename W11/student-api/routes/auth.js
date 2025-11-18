@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const router = express.Router();
 
-const SECRET_KEY = 'your-secret-key';
+const SECRET_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJoZW1hIiwiaWF0IjoxNzYzNTA1MDE2LCJleHAiOjE3NjM1MDg2MTZ9.kzsKZnsIfPqK550C2XYXr1oaxMnVcV81sLzvd-BKMy0';
 const dataPath = path.join(__dirname, '../data/users.json');
 
 // helper functions

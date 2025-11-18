@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const SECRET_KEY = 'your-secret-key';
+const SECRET_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwidXNlcm5hbWUiOiJoZW1hIiwiaWF0IjoxNzYzNTA1MDE2LCJleHAiOjE3NjM1MDg2MTZ9.kzsKZnsIfPqK550C2XYXr1oaxMnVcV81sLzvd-BKMy0';
 
 function authenticateToken(req, res, next) {
   const authHeader = req.headers.authorization;
